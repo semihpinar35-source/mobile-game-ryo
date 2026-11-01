@@ -37,6 +37,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "AUTO: KAPALI"
 
+[node name="SurrenderButton" type="Button" parent="TopPanel/RightControls"]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "🏳️ Teslim Ol"
+
 [node name="CenterBanner" type="CenterContainer" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
@@ -159,9 +166,85 @@ theme_override_font_sizes/font_size = 48
 text = "🏆 ZAFER!"
 horizontal_alignment = 1
 
+[node name="ResultSubtitle" type="Label" parent="EndScreen/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "Savaş Tamamlandı"
+horizontal_alignment = 1
+
 [node name="RestartButton" type="Button" parent="EndScreen/VBox"]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
 text = "TEKRAR SAVAŞ"
+
+[node name="MenuButton" type="Button" parent="EndScreen/VBox"]
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "🏠 ANA MENÜYE DÖN"
+
+[node name="SurrenderModal" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="Panel" type="PanelContainer" parent="SurrenderModal"]
+custom_minimum_size = Vector2(440, 260)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -130.0
+offset_right = 220.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="SurrenderModal/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="SurrenderModal/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 22
+text = "🏳️ SAVAŞTAN ÇEKİL (TESLİM OL)"
+horizontal_alignment = 1
+
+[node name="WarningText" type="Label" parent="SurrenderModal/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Savaş başladıktan sonra serbest çıkış yoktur!
+Şimdi savaşı terk ederseniz takımınız KESİN YENİLMİŞ sayılacaktır.
+
+Onaylıyor musunuz?"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="SurrenderModal/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CancelButton" type="Button" parent="SurrenderModal/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "SAVAŞA DÖN"
+
+[node name="ConfirmButton" type="Button" parent="SurrenderModal/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+text = "EVET, TESLİM OL"

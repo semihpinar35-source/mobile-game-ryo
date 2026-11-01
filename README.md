@@ -1,38 +1,42 @@
 # 3D Mobil Sıra Tabanlı RPG (Raid: Shadow Legends Tarzı)
 
-Bu proje, **Raid: Shadow Legends** ve benzeri oyunlardan ilham alan; 3D arena düzeninde takımların sırayla çarpıştığı, sıra ve hız çubuğu (Turn Meter) mekaniğine sahip sıra tabanlı bir mobil RPG prototipidir.
+Mobil cihazlar için geliştirilen; Giriş Ekranı, Ana Menü ve 3D Turn-Based (Sıra Tabanlı) Savaş Arenasına sahip RPG projesi.
+
+> 📜 **Oyunun tüm mekanik ve kuralları için:** [GAME_RULES.md](file:///d:/ai%20projects/android%20projects/mobile%20game/GAME_RULES.md) dosyasını inceleyebilirsiniz.
 
 ---
 
-## 🎮 Nasıl Oynanır?
+## 🔐 Giriş Bilgileri (Giriş Ekranı)
 
-1. **Hedef Seçimi (Targeting):**
-   * Karşıdaki herhangi bir düşmana dokunarak hedef belirleyin (üzerinde sarı/kırmızı hedef halkası parlar).
-2. **Sıra & Hız Barı (Turn Meter):**
-   * Karakterlerin başlarının üzerindeki sarı bar dolduğunda onların sırası gelir.
-   * Sırası gelen karakterin üzerinde altın bir ok parlar.
-3. **Yetenek Kullanımı (A1, A2, A3):**
-   * Ekranın altındaki yetenek butonlarına dokunarak saldırın:
-     * **A1 (Temel Saldırı):** Bekleme süresiz doğrudan kılıç vuruşu.
-     * **A2 (Güçlü Vuruş):** %180 ağır hasar (3 tur bekleme).
-     * **A3 (Takım Desteği):** Tüm takıma şifa basar ve tüm düşmanlara alan hasarı vurur (4 tur bekleme).
-4. **Auto (Otomatik Savaş) & 2X Hız:**
-   * Sağ üstteki **"AUTO"** butonuna basarak yapay zekanın yetenekleri otomatik kullanmasını sağlayabilirsiniz.
-   * **"2X HIZ"** butonuyla savaş temposunu iki katına çıkartabilirsiniz.
+Oyun açıldığında sizi karşılayan giriş ekranında:
+* **Kullanıcı Adı:** `123`
+* **Şifre:** `123`
+* *(Ayrıca tek tıkla test etmek için "⚡ Test Bilgilerini Doldur" butonuna tıklayabilirsiniz).*
+
+Doğru bilgiler girildiğinde oyuncu profili yüklenir ve **Ana Menü (Bastion / Lobby)** ekranına geçilir.
 
 ---
 
-## 👥 Takımlar
+## 🏰 Ana Menü (Lobi)
 
-* **Kahraman Takımı (Mavi Taraf):**
-  * **Şövalye (Tank):** Yüksek can (260 HP) ve yüksek zırh.
-  * **Büyücü (DPS):** Yüksek saldırı gücü (55 ATK), düşük can.
-  * **Okçu (Hızlı):** Yüksek hız (28 SPD), turları daha çabuk gelir.
+* **Üst Bar:** Oyuncu Profili (`Komutan 123 - Lv. 1`), Enerji (`50/50 ⚡`), Altın (`2,500 💰`) ve Elmas (`120 💎`).
+* **Savaş Takımı Kartları:** Aktif kadronuzdaki 3 kahraman (Şövalye, Büyücü, Okçu) ve temel istatistikleri.
+* **🛡️ KAHRAMANLAR:** Kahraman yönetim paneli.
+* **⚔️ SAVAŞA GİT:** 3D savaş arenasını başlatır.
+* **🚪 Çıkış:** Giriş ekranına geri döner.
 
-* **Düşman Takımı (Kırmızı Taraf):**
-  * **Ork Reisi (Boss):** Güçlü ve dayanıklı.
-  * **Karanlık Şaman:** Yüksek hasarlı büyücü düşman.
-  * **Goblin Haydutu:** Seri saldıran hızlı minyon.
+---
+
+## ⚔️ Savaş Arenası ve Oynanış
+
+1. **Hedef Seçimi (Targeting):** Düşmana dokunarak hedef belirleyin (üzerinde hedef çemberi parlar).
+2. **Sıra & Hız Barı (Turn Meter):** Başların üzerindeki sarı bar dolduğunda karakterin sırası gelir.
+3. **Yetenekler (A1, A2, A3):**
+   * **A1 (Temel Saldırı):** Bekleme süresiz doğrudan kılıç darbesi.
+   * **A2 (Güçlü Vuruş):** %180 ağır hasar (3 tur bekleme).
+   * **A3 (Takım Desteği):** Tüm takıma şifa basar ve tüm düşmanlara alan hasarı vurur (4 tur bekleme).
+4. **Auto & 2X Hız:** Sağ üstteki butonlarla otomatik savaş ve çift hız modu.
+5. **Menüye Dönüş:** Savaş bittiğinde (Zafer/Yenilgi) "🏠 ANA MENÜYE DÖN" butonuyla lobiye geri dönebilirsiniz.
 
 ---
 
@@ -41,16 +45,24 @@ Bu proje, **Raid: Shadow Legends** ve benzeri oyunlardan ilham alan; 3D arena d�
 ```
 mobile game/
 ├── scenes/
+│   ├── menu/
+│   │   ├── login_screen.tscn  # Kullanıcı adı ve şifreli giriş ekranı
+│   │   └── main_menu.tscn     # Profil, kaynaklar ve savaşa giriş lobisi
 │   └── battle/
-│       ├── main_battle.tscn   # Ana 3D Savaş Sahnesi (Arena, Işık, Kamera, Takımlar)
-│       ├── battle_unit.tscn   # Kahraman ve Düşman birim şablonu (3D model, can/hız barı, hedef halkası)
-│       ├── battle_hud.tscn    # Yetenek butonları, hedef göstergesi, Auto ve Hız tuşları
-│       └── floating_text.tscn # Uçan hasar sayıları (-45, CRIT!)
+│       ├── main_battle.tscn   # 3D Savaş Arenası
+│       ├── battle_unit.tscn   # Kahraman ve Düşman birim şablonu
+│       ├── battle_hud.tscn    # Savaş yetenekleri ve durum paneli
+│       └── floating_text.tscn # Uçan hasar sayıları
 ├── scripts/
+│   ├── global/
+│   │   └── player_data.gd     # Kalıcı oyuncu profili ve kaynaklar (Autoload)
+│   ├── ui/
+│   │   ├── login_screen.gd    # 123/123 doğrulama ve geçiş mantığı
+│   │   └── main_menu.gd       # Lobi butonları ve profil gösterimi
 │   └── battle/
-│       ├── battle_manager.gd  # Savaş döngüsü, Turn Meter sistemi ve yapay zeka
-│       ├── battle_unit.gd     # Birim istatistikleri, animasyon tweenleri ve hasar hesaplamaları
-│       ├── battle_hud.gd      # Arayüz ve yetenek butonları yönetimi
-│       └── floating_text.gd   # 3D dünyada süzülen hasar ve şifa yazıları
+│       ├── battle_manager.gd  # Sıra tabanlı savaş yapay zekası ve döngüsü
+│       ├── battle_unit.gd     # Birim animasyonları ve dövüş mekanikleri
+│       ├── battle_hud.gd      # Savaş arayüzü
+│       └── floating_text.gd   # 3D hasar yazıları
 └── project.godot
 ```

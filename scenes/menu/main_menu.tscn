@@ -1,0 +1,315 @@
+[gd_scene load_steps=2 format=3 uid="uid://d2r6n8k3m1p9v"]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.11, 0.16, 1)
+
+[node name="TopBar" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 30
+
+[node name="Panel" type="Panel" parent="TopBar"]
+layout_mode = 2
+
+[node name="Left" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 16
+
+[node name="LogoutButton" type="Button" parent="TopBar/Left"]
+custom_minimum_size = Vector2(80, 44)
+layout_mode = 2
+text = "🚪 Çıkış"
+
+[node name="ProfileInfo" type="VBoxContainer" parent="TopBar/Left"]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayerName" type="Label" parent="TopBar/Left/ProfileInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "Komutan 123"
+
+[node name="PlayerLevel" type="Label" parent="TopBar/Left/ProfileInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "Lv. 1"
+
+[node name="Right" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 24
+
+[node name="EnergyBox" type="HBoxContainer" parent="TopBar/Right"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="Label" parent="TopBar/Right/EnergyBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "⚡"
+
+[node name="Label" type="Label" parent="TopBar/Right/EnergyBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "50/50"
+
+[node name="GoldBox" type="HBoxContainer" parent="TopBar/Right"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="Label" parent="TopBar/Right/GoldBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "💰"
+
+[node name="Label" type="Label" parent="TopBar/Right/GoldBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "2,500"
+
+[node name="GemsBox" type="HBoxContainer" parent="TopBar/Right"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="Label" parent="TopBar/Right/GemsBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "💎"
+
+[node name="Label" type="Label" parent="TopBar/Right/GemsBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "120"
+
+[node name="CenterArea" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -180.0
+offset_right = 450.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterArea"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="CenterArea/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 22
+text = "SAVAS TAKIMINIZ (AKTIF KADRO)"
+horizontal_alignment = 1
+
+[node name="HeroCards" type="HBoxContainer" parent="CenterArea/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Card1" type="PanelContainer" parent="CenterArea/VBox/HeroCards"]
+custom_minimum_size = Vector2(220, 240)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterArea/VBox/HeroCards/Card1"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Role" type="Label" parent="CenterArea/VBox/HeroCards/Card1/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "TANK"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="CenterArea/VBox/HeroCards/Card1/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Şövalye"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="CenterArea/VBox/HeroCards/Card1/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "Can: 260
+Saldırı: 38
+Savunma: 16
+Hız: 20"
+horizontal_alignment = 1
+
+[node name="Card2" type="PanelContainer" parent="CenterArea/VBox/HeroCards"]
+custom_minimum_size = Vector2(220, 240)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterArea/VBox/HeroCards/Card2"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Role" type="Label" parent="CenterArea/VBox/HeroCards/Card2/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.4, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "DPS / BÜYÜCÜ"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="CenterArea/VBox/HeroCards/Card2/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Büyücü"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="CenterArea/VBox/HeroCards/Card2/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "Can: 160
+Saldırı: 55
+Savunma: 8
+Hız: 24"
+horizontal_alignment = 1
+
+[node name="Card3" type="PanelContainer" parent="CenterArea/VBox/HeroCards"]
+custom_minimum_size = Vector2(220, 240)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterArea/VBox/HeroCards/Card3"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Role" type="Label" parent="CenterArea/VBox/HeroCards/Card3/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "SERİ SALDIRGAN"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="CenterArea/VBox/HeroCards/Card3/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Okçu"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="CenterArea/VBox/HeroCards/Card3/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "Can: 190
+Saldırı: 44
+Savunma: 10
+Hız: 28"
+horizontal_alignment = 1
+
+[node name="BottomActions" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 24
+
+[node name="HBox" type="HBoxContainer" parent="BottomActions"]
+layout_mode = 2
+
+[node name="HeroesButton" type="Button" parent="BottomActions/HBox"]
+custom_minimum_size = Vector2(200, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "🛡️ KAHRAMANLAR"
+
+[node name="Spacer" type="Control" parent="BottomActions/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BattleButton" type="Button" parent="BottomActions/HBox"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "⚔️ SAVAŞA GİT"
+
+[node name="HeroesModal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="Panel" type="PanelContainer" parent="HeroesModal"]
+custom_minimum_size = Vector2(500, 360)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -180.0
+offset_right = 250.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HeroesModal/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HeroesModal/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "🛡️ KAHRAMAN YÖNETİMİ"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="HeroesModal/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "Mevcut 3 kahramanınız savaşa hazır. Gelecek güncellemelerde burada yeni kahramanlar çağırabilecek (Gacha Summon) ve seviyelerini yükseltebileceksiniz."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="HeroesModal/Panel/VBox"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "KAPAT"

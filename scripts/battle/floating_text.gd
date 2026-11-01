@@ -10,8 +10,8 @@ func start(text_content: String, color: Color = Color.WHITE, is_crit: bool = fal
 	outline_size = 8
 	outline_modulate = Color(0, 0, 0, 0.9)
 	
-	var tween := create_tween()
-	var target_pos := position + Vector3(randf_range(-0.3, 0.3), 1.8, randf_range(-0.2, 0.2))
+	var tween: Tween = create_tween()
+	var target_pos: Vector3 = position + Vector3(randf_range(-0.3, 0.3), 1.8, randf_range(-0.2, 0.2))
 	
 	# Yukarı doğru süzülme ve kaybolma animasyonu
 	tween.tween_property(self, "position", target_pos, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

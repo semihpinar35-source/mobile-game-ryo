@@ -5,6 +5,7 @@ signal skill_selected(skill_index: int)
 signal auto_toggled(is_auto: bool)
 signal speed_toggled(is_double_speed: bool)
 signal restart_requested()
+signal surrender_requested()
 
 @onready var hero_name_label: Label = $BottomPanel/Margin/HBox/ActiveHeroBox/HeroName
 @onready var target_info_label: Label = $TopPanel/TargetInfoLabel
@@ -16,10 +17,17 @@ signal restart_requested()
 
 @onready var auto_btn: Button = $TopPanel/RightControls/AutoButton
 @onready var speed_btn: Button = $TopPanel/RightControls/SpeedButton
+@onready var surrender_btn: Button = $TopPanel/RightControls/SurrenderButton
+
+@onready var surrender_modal: Control = $SurrenderModal
+@onready var confirm_surrender_btn: Button = $SurrenderModal/Panel/VBox/Buttons/ConfirmButton
+@onready var cancel_surrender_btn: Button = $SurrenderModal/Panel/VBox/Buttons/CancelButton
 
 @onready var end_screen: Control = $EndScreen
 @onready var end_title: Label = $EndScreen/VBox/ResultTitle
+@onready var end_subtitle: Label = $EndScreen/VBox/ResultSubtitle
 @onready var restart_btn: Button = $EndScreen/VBox/RestartButton
+@onready var menu_btn: Button = $EndScreen/VBox/MenuButton
 
 var is_auto: bool = false
 var is_double_speed: bool = false
@@ -32,7 +40,20 @@ func _ready() -> void:
 	auto_btn.pressed.connect(_on_auto_pressed)
 	speed_btn.pressed.connect(_on_speed_pressed)
 	restart_btn.pressed.connect(func(): restart_requested.emit())
+	if menu_btn:
+		menu_btn.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/menu/main_menu.tscn"))
 	
+	if surrender_btn:
+		surrender_btn.pressed.connect(func(): surrender_modal.visible = true)
+	if confirm_surrender_btn:
+		confirm_surrender_btn.pressed.connect(func(): 
+			surrender_modal.visible = false
+			surrender_requested.emit()
+		)
+	if cancel_surrender_btn:
+		cancel_surrender_btn.pressed.connect(func(): surrender_modal.visible = false)
+	
+	surrender_modal.visible = false
 	end_screen.visible = false
 
 func set_active_hero(hero: BattleUnit) -> void:
@@ -70,18 +91,22 @@ func set_target_info(target: BattleUnit) -> void:
 func show_banner(msg: String, duration: float = 1.0) -> void:
 	state_banner.text = msg
 	state_banner.visible = true
-	var tween := create_tween()
+	var tween: Tween = create_tween()
 	tween.tween_interval(duration)
 	tween.tween_callback(func(): state_banner.visible = false)
 
-func show_game_over(won: bool) -> void:
+func show_game_over(won: bool, subtitle_text: String = "") -> void:
 	end_screen.visible = true
 	if won:
 		end_title.text = "🏆 ZAFER!"
 		end_title.modulate = Color(0.2, 1.0, 0.3)
+		if end_subtitle:
+			end_subtitle.text = "Tüm düşmanlar mağlup edildi!" if subtitle_text.is_empty() else subtitle_text
 	else:
 		end_title.text = "💀 YENİLGİ..."
 		end_title.modulate = Color(1.0, 0.2, 0.2)
+		if end_subtitle:
+			end_subtitle.text = "Takımınız mağlup oldu!" if subtitle_text.is_empty() else subtitle_text
 
 func _on_auto_pressed() -> void:
 	is_auto = not is_auto

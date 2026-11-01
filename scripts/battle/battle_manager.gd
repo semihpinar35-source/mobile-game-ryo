@@ -23,14 +23,15 @@ func _ready() -> void:
 		hud = get_node_or_null(hud_path) as BattleHUD
 		if hud:
 			hud.skill_selected.connect(_on_skill_selected)
-			hud.auto_toggled.connect(func(auto_val): is_auto = auto_val; _check_auto_turn())
+			hud.auto_toggled.connect(func(auto_val: bool): is_auto = auto_val; _check_auto_turn())
 			hud.restart_requested.connect(_restart_battle)
+			hud.surrender_requested.connect(_on_surrender)
 	
 	_gather_units()
 	_select_default_target()
 	
 	# Kısa bir açılış molasından sonra savaşı başlat
-	var timer := get_tree().create_timer(0.6)
+	var timer: SceneTreeTimer = get_tree().create_timer(0.6)
 	timer.timeout.connect(start_turn_tick)
 
 func _gather_units() -> void:
@@ -39,7 +40,7 @@ func _gather_units() -> void:
 	all_units.clear()
 	
 	if heroes_container_path:
-		var hero_node = get_node_or_null(heroes_container_path)
+		var hero_node: Node = get_node_or_null(heroes_container_path)
 		if hero_node:
 			for child in hero_node.get_children():
 				if child is BattleUnit:
@@ -49,7 +50,7 @@ func _gather_units() -> void:
 					child.died.connect(_on_unit_died)
 	
 	if enemies_container_path:
-		var enemy_node = get_node_or_null(enemies_container_path)
+		var enemy_node: Node = get_node_or_null(enemies_container_path)
 		if enemy_node:
 			for child in enemy_node.get_children():
 				if child is BattleUnit:
@@ -76,7 +77,7 @@ func _set_selected_target(target: BattleUnit) -> void:
 		hud.set_target_info(selected_target)
 
 func _on_unit_clicked(clicked_unit: BattleUnit) -> void:
-	# Yalnızca düşmanlar hedef olarak seçilebilir
+	# Yalnızca yaşayan düşmanlar hedef olarak seçilebilir
 	if not clicked_unit.is_hero and not clicked_unit.is_dead:
 		_set_selected_target(clicked_unit)
 
@@ -110,7 +111,7 @@ func start_turn_tick() -> void:
 					ready_units.append(unit)
 	
 	# Turn meter'ı en yüksek olan veya eşitlikte en hızlı olan birimi seç
-	ready_units.sort_custom(func(a, b): 
+	ready_units.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool: 
 		if is_equal_approx(a.turn_meter, b.turn_meter):
 			return a.speed > b.speed
 		return a.turn_meter > b.turn_meter
@@ -134,11 +135,10 @@ func _start_hero_turn() -> void:
 
 func _check_auto_turn() -> void:
 	if is_auto and current_state == BattleState.PLAYER_INPUT and active_unit and active_unit.is_hero:
-		var timer := get_tree().create_timer(0.4)
+		var timer: SceneTreeTimer = get_tree().create_timer(0.4)
 		timer.timeout.connect(func():
 			if current_state == BattleState.PLAYER_INPUT:
-				# En güçlü hazır yeteneği seç (Skill 3 > Skill 2 > Skill 1)
-				var chosen_skill := 0
+				var chosen_skill: int = 0
 				if active_unit.skill_current_cooldowns[2] == 0:
 					chosen_skill = 2
 				elif active_unit.skill_current_cooldowns[1] == 0:
@@ -152,8 +152,7 @@ func _start_enemy_turn() -> void:
 		hud.set_active_hero(null)
 		hud.show_banner("%s Saldırıyor..." % active_unit.unit_name, 0.8)
 	
-	# Düşman düşünme süresi
-	var timer := get_tree().create_timer(0.6)
+	var timer: SceneTreeTimer = get_tree().create_timer(0.6)
 	timer.timeout.connect(_execute_enemy_action)
 
 # --- YETENEK VE SALDIRI ÇALIŞTIRMA ---
@@ -165,7 +164,6 @@ func _on_skill_selected(skill_index: int) -> void:
 	if active_unit.skill_current_cooldowns[skill_index] > 0:
 		return
 		
-	# Eğer hedef ölmüşse veya seçilmemişse yeni bir canlı hedef seç
 	if not selected_target or selected_target.is_dead:
 		_select_default_target()
 	
@@ -177,12 +175,12 @@ func _on_skill_selected(skill_index: int) -> void:
 		hud.set_skills_enabled(false)
 	
 	match skill_index:
-		0: # A1: Temel Saldırı
+		0:
 			_execute_melee_attack(active_unit, selected_target, 1.0)
-		1: # A2: Güçlü Vuruş
+		1:
 			active_unit.skill_current_cooldowns[1] = active_unit.skill_max_cooldowns[1]
 			_execute_melee_attack(active_unit, selected_target, 1.8)
-		2: # A3: Takım Desteği / Alan Vuruşu
+		2:
 			active_unit.skill_current_cooldowns[2] = active_unit.skill_max_cooldowns[2]
 			_execute_team_skill(active_unit)
 
@@ -191,7 +189,6 @@ func _execute_enemy_action() -> void:
 		_end_current_turn()
 		return
 	
-	# Yaşayan bir kahraman hedef seç
 	var living_heroes: Array[BattleUnit] = []
 	for h in heroes:
 		if not h.is_dead:
@@ -201,12 +198,10 @@ func _execute_enemy_action() -> void:
 		_check_battle_end()
 		return
 	
-	# En az canı kalan kahramana odaklan (Akıllı AI)
-	living_heroes.sort_custom(func(a, b): return a.current_hp < b.current_hp)
-	var target_hero := living_heroes[0]
+	living_heroes.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool: return a.current_hp < b.current_hp)
+	var target_hero: BattleUnit = living_heroes[0]
 	
-	# Yetenek seç (Hazırsa Skill 2, değilse Skill 1)
-	var multiplier := 1.0
+	var multiplier: float = 1.0
 	if active_unit.skill_current_cooldowns[1] == 0:
 		active_unit.skill_current_cooldowns[1] = active_unit.skill_max_cooldowns[1]
 		multiplier = 1.6
@@ -216,25 +211,25 @@ func _execute_enemy_action() -> void:
 func _execute_melee_attack(attacker: BattleUnit, target: BattleUnit, damage_multiplier: float) -> void:
 	attacker.play_melee_attack(
 		target,
-		func(): # Vuruş Anı
-			var is_crit = randf() < attacker.crit_chance
-			var damage = attacker.attack_power * damage_multiplier * (attacker.crit_multiplier if is_crit else 1.0)
+		func():
+			var is_crit: bool = randf() < attacker.crit_chance
+			var crit_factor: float = attacker.crit_multiplier if is_crit else 1.0
+			var damage: float = attacker.attack_power * damage_multiplier * crit_factor
 			target.take_damage(damage, is_crit),
-		func(): # Geri Dönüş Tamamlandı
+		func():
 			_end_current_turn()
 	)
 
 func _execute_team_skill(caster: BattleUnit) -> void:
 	caster.play_aoe_attack(
-		func(): # Ortada Efekt Anı
-			# Takımdaki herkese can bas ve karşıdaki tüm düşmanlara alan hasarı vur
+		func():
 			for h in heroes:
 				if not h.is_dead:
 					h.heal(caster.attack_power * 1.2)
 			for e in enemies:
 				if not e.is_dead:
 					e.take_damage(caster.attack_power * 0.8, false),
-		func(): # Yerine Dönüş
+		func():
 			_end_current_turn()
 	)
 
@@ -244,16 +239,16 @@ func _end_current_turn() -> void:
 		active_unit = null
 	
 	if not _check_battle_end():
-		var delay := get_tree().create_timer(0.3)
+		var delay: SceneTreeTimer = get_tree().create_timer(0.3)
 		delay.timeout.connect(start_turn_tick)
 
 func _check_battle_end() -> bool:
-	var living_heroes_count := 0
+	var living_heroes_count: int = 0
 	for h in heroes:
 		if not h.is_dead:
 			living_heroes_count += 1
 	
-	var living_enemies_count := 0
+	var living_enemies_count: int = 0
 	for e in enemies:
 		if not e.is_dead:
 			living_enemies_count += 1
@@ -273,3 +268,13 @@ func _check_battle_end() -> bool:
 
 func _restart_battle() -> void:
 	get_tree().reload_current_scene()
+
+func _on_surrender() -> void:
+	if current_state == BattleState.GAME_OVER:
+		return
+	current_state = BattleState.GAME_OVER
+	for h in heroes:
+		if not h.is_dead:
+			h.die()
+	if hud:
+		hud.show_game_over(false, "Savaştan çekildiniz! Hükmen YENİLGİ sayıldı.")

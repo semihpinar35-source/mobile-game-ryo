@@ -12,9 +12,13 @@ config_version=5
 
 config/name="Mobile 3D RPG"
 config/description="3D Mobile Action RPG"
-run/main_scene="res://scenes/battle/main_battle.tscn"
+run/main_scene="res://scenes/menu/login_screen.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+PlayerData="*res://scripts/global/player_data.gd"
 
 [display]
 

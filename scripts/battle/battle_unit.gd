@@ -83,12 +83,12 @@ func update_overhead_ui() -> void:
 	if overhead_label:
 		overhead_label.text = "%s\n%d / %d" % [unit_name, int(current_hp), int(max_hp)]
 	
-	var hp_ratio := clampf(current_hp / max_hp, 0.0, 1.0)
+	var hp_ratio: float = clampf(current_hp / max_hp, 0.0, 1.0)
 	if hp_bar_fill:
 		hp_bar_fill.scale.x = hp_ratio
 		hp_bar_fill.position.x = -0.5 * (1.0 - hp_ratio)
 		
-	var meter_ratio := clampf(turn_meter / 100.0, 0.0, 1.0)
+	var meter_ratio: float = clampf(turn_meter / 100.0, 0.0, 1.0)
 	if meter_bar_fill:
 		meter_bar_fill.scale.x = meter_ratio
 		meter_bar_fill.position.x = -0.5 * (1.0 - meter_ratio)
@@ -96,7 +96,7 @@ func update_overhead_ui() -> void:
 func advance_turn_meter() -> void:
 	if is_dead:
 		return
-	turn_meter = min(100.0, turn_meter + speed)
+	turn_meter = minf(100.0, turn_meter + speed)
 	update_overhead_ui()
 
 func start_turn() -> void:
@@ -117,8 +117,8 @@ func take_damage(raw_damage: float, is_crit: bool = false) -> void:
 	if is_dead:
 		return
 		
-	var actual_damage: float = max(5.0, raw_damage - (defense * 0.4))
-	current_hp = max(0.0, current_hp - actual_damage)
+	var actual_damage: float = maxf(5.0, raw_damage - (defense * 0.4))
+	current_hp = maxf(0.0, current_hp - actual_damage)
 	
 	# Uçan Hasar Yazısı Spawn Et
 	_spawn_floating_text(str(int(actual_damage)), Color.YELLOW if is_crit else Color.WHITE, is_crit)
@@ -133,8 +133,8 @@ func take_damage(raw_damage: float, is_crit: bool = false) -> void:
 func heal(amount: float) -> void:
 	if is_dead:
 		return
-	var heal_amount := min(max_hp - current_hp, amount)
-	current_hp = min(max_hp, current_hp + amount)
+	var heal_amount: float = minf(max_hp - current_hp, amount)
+	current_hp = minf(max_hp, current_hp + amount)
 	_spawn_floating_text("+" + str(int(heal_amount)), Color(0.2, 0.9, 0.3), false)
 	update_overhead_ui()
 
@@ -145,40 +145,40 @@ func die() -> void:
 	set_active_turn(false)
 	update_overhead_ui()
 	
-	var tween := create_tween()
+	var tween: Tween = create_tween()
 	tween.tween_property(visual_model, "rotation_degrees:x", 90.0, 0.4)
 	tween.parallel().tween_property(visual_model, "position:y", -0.4, 0.4)
 	tween.parallel().tween_property(self, "modulate:a", 0.3, 0.4)
 	died.emit(self)
 
 func _play_hit_reaction() -> void:
-	var tween := create_tween()
+	var tween: Tween = create_tween()
 	if body_material:
 		tween.tween_property(body_material, "albedo_color", Color.RED, 0.08)
 		tween.tween_property(body_material, "albedo_color", model_color, 0.15)
 	
 	# Geriye hafif sarsılma
-	var knockback_dir := Vector3(0.3 if is_hero else -0.3, 0, 0)
-	var jiggle := create_tween()
+	var knockback_dir: Vector3 = Vector3(0.3 if is_hero else -0.3, 0, 0)
+	var jiggle: Tween = create_tween()
 	jiggle.tween_property(visual_model, "position", knockback_dir, 0.08)
 	jiggle.tween_property(visual_model, "position", Vector3.ZERO, 0.12)
 
-func _spawn_floating_text(text: String, color: Color, is_crit: bool) -> void:
-	var float_scene = load("res://scenes/battle/floating_text.tscn")
+func _spawn_floating_text(damage_text: String, text_color: Color, is_crit: bool) -> void:
+	var float_scene: PackedScene = load("res://scenes/battle/floating_text.tscn")
 	if float_scene:
-		var float_obj = float_scene.instantiate() as FloatingText
-		get_parent().add_child(float_obj)
-		float_obj.global_position = global_position + Vector3(0, 2.2, 0)
-		float_obj.start(text, color, is_crit)
+		var float_obj: FloatingText = float_scene.instantiate() as FloatingText
+		if float_obj:
+			get_parent().add_child(float_obj)
+			float_obj.global_position = global_position + Vector3(0, 2.2, 0)
+			float_obj.start(damage_text, text_color, is_crit)
 
 # --- RAID TARZI PROSEDÜREL SALDIRI ANİMASYONLARI ---
 
 func play_melee_attack(target_unit: BattleUnit, on_hit: Callable, on_complete: Callable) -> void:
-	var target_pos := target_unit.global_position
-	# Hedefin biraz önünde dur
-	var attack_stand_pos := target_pos + Vector3(-1.4 if is_hero else 1.4, 0, 0)
+	var target_pos: Vector3 = target_unit.global_position
+	var attack_stand_pos: Vector3 = target_pos + Vector3(-1.4 if is_hero else 1.4, 0, 0)
 	
-	var tween := create_tween()
+	var tween: Tween = create_tween()
 	
 	# 1. Hızlıca hedefe doğru atıl
 	tween.tween_property(self, "global_position", attack_stand_pos, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -186,7 +186,7 @@ func play_melee_attack(target_unit: BattleUnit, on_hit: Callable, on_complete: C
 	# 2. Silahı savur
 	tween.tween_callback(func():
 		if weapon_pivot:
-			var weapon_tween := create_tween()
+			var weapon_tween: Tween = create_tween()
 			weapon_tween.tween_property(weapon_pivot, "rotation_degrees:y", 110.0, 0.08)
 			weapon_tween.tween_property(weapon_pivot, "rotation_degrees:y", -30.0, 0.12)
 			weapon_tween.tween_property(weapon_pivot, "rotation_degrees:y", 0.0, 0.1)
@@ -199,8 +199,8 @@ func play_melee_attack(target_unit: BattleUnit, on_hit: Callable, on_complete: C
 	tween.tween_callback(on_complete)
 
 func play_aoe_attack(on_hit: Callable, on_complete: Callable) -> void:
-	var center_pos := Vector3(0, 0, 0)
-	var tween := create_tween()
+	var center_pos: Vector3 = Vector3.ZERO
+	var tween: Tween = create_tween()
 	
 	# Ortaya zıpla
 	tween.tween_property(self, "global_position", center_pos + Vector3(0, 1.2, 0), 0.25)
@@ -208,7 +208,7 @@ func play_aoe_attack(on_hit: Callable, on_complete: Callable) -> void:
 	
 	tween.tween_callback(func():
 		if weapon_pivot:
-			var weapon_tween := create_tween()
+			var weapon_tween: Tween = create_tween()
 			weapon_tween.tween_property(weapon_pivot, "rotation_degrees:z", 360.0, 0.25)
 			weapon_tween.tween_property(weapon_pivot, "rotation_degrees:z", 0.0, 0.05)
 		on_hit.call()
