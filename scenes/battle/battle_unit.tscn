@@ -1,0 +1,135 @@
+[gd_scene load_steps=18 format=3 uid="uid://df6v2k8q7m1n4"]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_unit.gd" id="1_unit"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_click"]
+radius = 0.6
+height = 2.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_default_body"]
+albedo_color = Color(0.2, 0.5, 0.9, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("StandardMaterial3D_default_body")
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+albedo_color = Color(0.15, 0.15, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+material = SubResource("StandardMaterial3D_head")
+size = Vector3(0.5, 0.25, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blade"]
+albedo_color = Color(0.85, 0.85, 0.9, 1)
+metallic = 0.8
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+material = SubResource("StandardMaterial3D_blade")
+size = Vector3(0.1, 1, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.1, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+material = SubResource("StandardMaterial3D_ring")
+inner_radius = 0.65
+outer_radius = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_turn"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_indicator"]
+material = SubResource("StandardMaterial3D_turn")
+size = Vector3(0.4, 0.4, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hp_bg"]
+shading_mode = 0
+albedo_color = Color(0.3, 0.1, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp_bg"]
+material = SubResource("StandardMaterial3D_hp_bg")
+size = Vector3(1.1, 0.12, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hp_fill"]
+shading_mode = 0
+albedo_color = Color(0.2, 0.85, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp_fill"]
+material = SubResource("StandardMaterial3D_hp_fill")
+size = Vector3(1, 0.1, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_meter_fill"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.75, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_meter_fill"]
+material = SubResource("StandardMaterial3D_meter_fill")
+size = Vector3(1, 0.06, 0.04)
+
+[node name="BattleUnit" type="Node3D"]
+script = ExtResource("1_unit")
+
+[node name="ClickArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClickArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CapsuleShape3D_click")
+
+[node name="VisualModel" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="VisualModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="VisualModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.25)
+mesh = SubResource("BoxMesh_head")
+
+[node name="WeaponPivot" type="Node3D" parent="VisualModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.6, 0.2)
+
+[node name="Sword" type="MeshInstance3D" parent="VisualModel/WeaponPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 0, 0.4, 0)
+mesh = SubResource("BoxMesh_blade")
+
+[node name="SelectionRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("TorusMesh_ring")
+
+[node name="TurnIndicator" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 2.7, 0)
+mesh = SubResource("PrismMesh_indicator")
+
+[node name="Overhead" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+
+[node name="Label3D" type="Label3D" parent="Overhead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+billboard = 1
+no_depth_test = true
+font_size = 28
+outline_size = 6
+
+[node name="HpBar" type="Node3D" parent="Overhead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="Background" type="MeshInstance3D" parent="Overhead/HpBar"]
+mesh = SubResource("BoxMesh_hp_bg")
+
+[node name="Fill" type="MeshInstance3D" parent="Overhead/HpBar"]
+mesh = SubResource("BoxMesh_hp_fill")
+
+[node name="MeterBar" type="Node3D" parent="Overhead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="Background" type="MeshInstance3D" parent="Overhead/MeterBar"]
+mesh = SubResource("BoxMesh_hp_bg")
+
+[node name="Fill" type="MeshInstance3D" parent="Overhead/MeterBar"]
+mesh = SubResource("BoxMesh_meter_fill")
